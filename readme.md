@@ -16,6 +16,12 @@ consuming project must have them installed (React 19 typings are used).
 The package wraps [`lottie-web`](https://www.npmjs.com/package/lottie-web) and
 exposes a component (default export), two hooks and their types.
 
+The runtime bundled is `lottie-web/build/player/lottie_light`, the build with
+no `eval`: it only renders with the `svg` renderer and does not include the
+`canvas` or `html` renderers nor the After Effects expressions engine. Types
+are still taken from `lottie-web`, so `renderer: 'canvas'` and
+`renderer: 'html'` type-check but are not supported at runtime.
+
 ### `Lottie` component
 
 `Lottie` is the **default export**. It renders a `<div>` container, loads the
@@ -26,7 +32,7 @@ are `LottieComponentProps`:
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | `animationData`                                                                                                                                                | Parsed Lottie JSON (required).                                                                                      |
 | `loop`, `autoplay`, `initialSegment`                                                                                                                           | Playback options forwarded to `lottie-web`. `loop` and `initialSegment` are watched and applied on change.          |
-| `renderer`, `name`, `assetsPath`, `rendererSettings`                                                                                                           | Remaining `lottie-web` configuration.                                                                               |
+| `renderer`, `name`, `assetsPath`, `rendererSettings`                                                                                                           | Remaining `lottie-web` configuration. Only `renderer: 'svg'` is supported (see above).                              |
 | `lottieRef`                                                                                                                                                    | A `LottieRef` that receives the playback API (`LottieRefCurrentProps`) once the animation is loaded.                |
 | `onComplete`, `onLoopComplete`, `onEnterFrame`, `onSegmentStart`, `onConfigReady`, `onDataReady`, `onDataFailed`, `onLoadedImages`, `onDOMLoaded`, `onDestroy` | `lottie-web` event listeners.                                                                                       |
 | `interactivity`                                                                                                                                                | `{ mode: 'scroll' \| 'cursor'; actions: Action[] }` to drive the animation from scroll position or cursor position. |

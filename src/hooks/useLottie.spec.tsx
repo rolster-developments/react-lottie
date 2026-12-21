@@ -31,7 +31,9 @@ const { animationItem, loadAnimation } = vi.hoisted(() => {
   };
 });
 
-vi.mock('lottie-web', () => ({ default: { loadAnimation } }));
+vi.mock('lottie-web/build/player/lottie_light', () => ({
+  default: { loadAnimation }
+}));
 
 const animationData = { layers: [], v: '5.10.2' };
 

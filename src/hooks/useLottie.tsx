@@ -1,10 +1,11 @@
-import lottie, {
+import {
   AnimationConfigWithData,
   AnimationDirection,
   AnimationItem,
   AnimationSegment,
   RendererType
 } from 'lottie-web';
+import lottie from 'lottie-web/build/player/lottie_light';
 import {
   CSSProperties,
   ReactElement,
